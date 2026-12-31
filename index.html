@@ -1,0 +1,167 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>For You, My Love</title>
+<meta name="claude:search" content="A romantic video story with background music. Tap the heart to open it, watch the clips play one by one, and read a love letter at the end.">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Mirza&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;background:#14040d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 30%,#4a1030,#14040d 75%);color:#ffe9ef;font-family:'Cormorant Garamond',serif;height:100vh;height:100dvh;overflow:hidden;text-align:center}
+.screen{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;visibility:hidden;overflow:hidden}
+.on{visibility:visible}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#ffc2d4;text-shadow:0 0 24px #ff4f8b88}
+h1{font-size:2.5rem}h2{font-size:2.8rem}p{font-size:1.35rem;line-height:1.45}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#open{font-size:6rem;color:#ff5c8a;animation:beat 1.2s infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+#wind{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#wind i{position:absolute;left:100%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffc2d4,transparent);animation:blow linear infinite}
+@keyframes blow{to{transform:translateX(calc(-100vw - 100%))}}
+#wind.calm{opacity:.25}#wind{transition:opacity .8s}
+#sky{padding:0}
+#sky p{text-wrap:balance;font-size:clamp(1.5rem,7vw,2rem);position:absolute;top:calc(50% + min(16vw,104px));left:24px;right:24px}
+#stage{position:absolute;inset:0;overflow:hidden;font-size:min(19vw,118px)}
+.bird{position:absolute;top:calc(50% - .5em);left:0;font-weight:700;line-height:1;color:#ffc2d4;text-shadow:0 0 22px #ff4f8b;white-space:nowrap;will-change:transform}
+.body{display:block;position:relative;animation:bob .42s ease-in-out infinite alternate}
+.body>span{display:block;position:relative;z-index:1}
+.bird svg{position:absolute;bottom:74%;left:2%;width:78%;fill:#ff8fb1;transform-origin:88% 100%;animation:flap .42s ease-in-out infinite alternate;z-index:2;filter:drop-shadow(0 0 8px #ff4f8b99)}
+.bird svg.back{left:28%;width:66%;fill:#c2567f;z-index:0}
+.bird em{position:absolute;right:104%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffc2d4);animation:trail .5s linear infinite}
+@keyframes flap{from{transform:rotate(14deg) scaleY(1.45)}to{transform:rotate(-10deg) scaleY(-.45)}}
+@keyframes bob{from{transform:translateY(.09em) rotate(2deg)}to{transform:translateY(-.11em) rotate(-4deg)}}
+@keyframes trail{from{opacity:0;transform:translateX(25%)}40%{opacity:.8}to{opacity:0;transform:translateX(-45%)}}
+.boom{position:absolute;top:calc(50% - 1rem);color:#fff;font-size:2rem;pointer-events:none;z-index:3}
+#story{padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#bars{position:absolute;top:10px;z-index:3;display:flex;gap:4px;width:min(360px,90%)}
+#bars i{flex:1;height:3px;background:#fff3;border-radius:2px;overflow:hidden}
+#bars b{display:block;height:100%;width:0;background:#ff8fb1}
+.slide{position:absolute;inset:0;visibility:hidden}
+.pan{position:absolute;inset:0;transition:transform .9s cubic-bezier(.65,0,.25,1)}
+.frame{position:absolute;left:50%;transform:translateX(-50%);height:min(calc(100vh - 90px),calc((100vw - 28px) * 16 / 9));height:min(calc(100dvh - 90px),calc((100vw - 28px) * 16 / 9));aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 0 50px #ff4f8b66;border:1px solid #ffc2d466}
+video{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;left:0;right:0;margin:0 auto;max-width:520px;padding:0 18px;font-style:italic;line-height:1.4;color:#ffe9ef;text-shadow:0 1px 8px #000a}
+.cap span{opacity:0;display:inline-block}
+.cap.in span{animation:word .5s both}
+@keyframes word{from{opacity:0;transform:translateY(14px) rotate(4deg)}to{opacity:1;transform:none}}
+#hint{position:absolute;bottom:8px;left:12px;right:12px;z-index:3;font-size:.9rem;opacity:.75;text-shadow:0 1px 6px #000}
+#letter{max-width:520px;width:100%}
+#end{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:48px 24px 80px}
+#end>*{flex-shrink:0}
+#letter .ar p{font-family:'Mirza',serif;font-size:2rem;line-height:1.8;margin:0 0 1.4em}
+.more{font-size:2rem;margin:12px 0 32px;animation:beat 1.2s infinite}
+.btn{border:1px solid #ffc2d4;border-radius:30px;padding:8px 26px;font-size:1.15rem}
+</style>
+<div id="wind" class="calm"></div>
+<section id="start" class="screen on">
+<h1>For You, My Love</h1><p>3aly el sot ya nonooo</p>
+<button id="open" aria-label="Open">♥</button><p>dosy 3l 2alb ya 2alby</p></section>
+<section id="sky" class="screen"><div id="stage"><div class="bird" id="a"><em style="top:30%;width:.7em"></em><em style="top:58%;width:1em;animation-delay:-.2s"></em><em style="top:84%;width:.55em;animation-delay:-.35s"></em><div class="body"><svg class="back" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 40C46 41 34 39 25 34l9-1C22 32 13 27 9 20l11 3C11 19 5 13 3 6l10 6C8 9 5 5 4 0c9 6 20 7 30 9 14 3 23 14 22 31z"/></svg><span>2026</span><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M56 40C46 41 34 39 25 34l9-1C22 32 13 27 9 20l11 3C11 19 5 13 3 6l10 6C8 9 5 5 4 0c9 6 20 7 30 9 14 3 23 14 22 31z"/></svg></div></div><div class="bird" id="b"><em style="top:30%;width:.7em"></em><em style="top:58%;width:1em;animation-delay:-.2s"></em><em style="top:84%;width:.55em;animation-delay:-.35s"></em><div class="body"><svg class="back" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 40C46 41 34 39 25 34l9-1C22 32 13 27 9 20l11 3C11 19 5 13 3 6l10 6C8 9 5 5 4 0c9 6 20 7 30 9 14 3 23 14 22 31z"/></svg><span>2027</span><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M56 40C46 41 34 39 25 34l9-1C22 32 13 27 9 20l11 3C11 19 5 13 3 6l10 6C8 9 5 5 4 0c9 6 20 7 30 9 14 3 23 14 22 31z"/></svg></div></div></div><p>nono ana baheb hagat kteer feky</p></section>
+<section id="story" class="screen"><div id="bars"></div><div id="hint">dosy 3ashan el ba3do · 5aleky dayska 3ashan te2ry bra7tek</div></section>
+<section id="end" class="screen"><div id="letter">
+<h2>My love,</h2>
+<div class="more" aria-hidden="true">↓</div>
+<div class="ar" dir="rtl" lang="ar">
+<p>ازيك يا بطوط هكتب عربي شويه بقا بس معرفش ليه بس انتي وحشتيني اوي يا مريم يمكن انا كنت بقالي كتير اوي مشوفتكيش، بقالي كتير اوي معرفتش اكلمك كول و نسهر ف حاسس اساسا ان حبي ليكي اتجدد بالحاجتين دول و هم ورا بعض،</p>
+<p>حاسس ان اخر مره سهرنا فيها من غير خناق و هزرنا مع بعض كده و سهرنا سهره حلوه كانت من زمان اوي ينونو بس بجد ربنا يديمها علينا كده بقا عشان انا زهقت من خناقاتنا عشان انا بحبك اوي ينونو مبحبش ازعل منك، بحب بجد نبقا كويسين و مفيش حاجه تفرق بيننا،</p>
+<p>يا مريومه ٢٠٢٧ اهي داخله علينا المفروض دي تتبعتلك الساعه ١٢ بظبط لما يبقا بقالييي سنههه مكلمتكيش و كده يعني، انا بقالي كتير اوي ينونو بعمل فالبتاعه دي و كل شويه اغير كلام و كل شويه احط حجات و اشيل حجات و نتصور صور جديده ف احطها،</p>
+<p>يمكن مش انا الكاتب الويبسايت كلو ب ايدي يعني انا مش فشيخ برمجه اوي كده بس تعبت في بجد، بحبك يا مريم و نفسي تبقي ليا و مراتي و بتعتي كده عشان انا مش متخيل ونتي مراتي و مش حاسس اني هحتاج حاجه تانيه ولا هعرف ازعلك ولا حتي ازعل منك عشان انتي قمر اوي فالحقيقه لدرجه بتتعبني اساسا مش بطريقه قليله الادب يعني بس فعلا لو زعلان منك او حاجه حتي لو اخد قرار ازاي اني اتخانق معاكي بلاقي نفسي مش كده،</p>
+<p>نونو انا بخاف عليكي اكتر ما بخاف علي اي حاجه فالدنيا دي، كل ما تبقي نازله بقعد اتخيل اسواء حجات ممكن تحصل و ببقا مرعوب حاجه منهم تحصلك و انا اشيل زنب الحاجه دي عشان بحس اني مسؤل عنك،</p>
+<p>عمري ما حاولت اقنع حد ب حاجه قد ما بحاول اقنعك بالاسلام طول عمري شايف كل واحد ليه دينه و حجاته و معتقداته بس هي مبقتش مساله انك تسلمي عشان نتجوز، انا مش ببصلها كده من زمان اوي يا مريم عشان انا بقيت عارف اني في كل الحالات هتجوزك بس انا فعلا بقيت عايزك تبقي بتعملي كل حاجه صح و في نظري انا الصح ف عايزك تبقي زيي،</p>
+<p>يمكن انتي في نظرك العكس و ده مش اليمكن هو ده فعلا ال في دماغك دلوقتي و ده طبيعي بس انا فعلا يا مريم عايزك تبقي ماشيه كده علي الصراط المستقيم عشان مفيش اي حاجه في اي حته ولا ايا كانت هي ايه تمسك ب حاجه وحشه عشان انا مبقتش بستحملها عليكي،</p>
+<p>نونو تقريبا اهو يعني بقالنا اكتر من سنه بنتكلم، فاكر زي النهرده من سنه بظبط في نفس المعاد ده الساعه ١٢ كنت قاعد بفكر ادخل اكلمك و بالفعل كنت دخلت الشات و كتبتلك المسدج بس روحت راجع في كلامي تاني قلت لا مش وقتو هي مش فضيالي دلوقتي، هي في عيد مكنتش اعرف امتا العيد بتاعكو ف مكنتش عارف اعمل ايه بس حاجه انا عمري ما هنساها هي احساسي فاللحظه دي ونا هموت و ابعتلك،</p>
+<p>نونو انتي بقيتي بالمسبالي حجات كتيير اوي، عمري ما هعرف اشرحلك انتي ضحكتك ولا لما بشوفك بتعملي فيا ايه، بجد بحبك اوي يا مريم اوي و هفضل طول عمري بحبك و هتفضلي دايما في نظري البنوته ال مشاعري ليها بتوجعلي بطني كده.</p>
+</div>
+<h2>I love you ♥</h2></div><button id="again" class="btn">Watch again</button></section>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<script>
+const caps=["ba7eb basetik awy ya nono w lama oltlk sa3at btbosy basa btwa’a3ny kda kan asdy el bassa di ya nono el kolaha 7ob w 7nya", "el kanet hate3mel bena 7awades bas bardo da mymn3sh eny mwaf’ gdn amot m3aky 3shan enty 2a7la haga fi hayaty", "di kanet f awl 5roga ya 3omry, awl mara w’3t feha mn el awl, awl mara kont mashy feha n7yetek w ‘alby wa’e3 wana shayfk mn b3eed w gy 2a2arab aleky ashan makontsh mota5ayl en da el amar el bahbo", "w baheb akol m3aky ynono w ashofk bttafsy m3 enik omrk ma etafsty maaya ta’reban bttafsy fl beet bas", "ra8m en ya nono taaban el matchaaa kanet mo2rfa bas ana mahabtsh fl lahza di ad farhetik w el dehka el amar di el abee3 el donia di kolaha ashan ashofha mara", "w baheb damek el 5afef ynono w baheb hezark bas da msh ma3nah eny msh bhbk wnty za3lana la ya nono ana hafdal gambk flhlw w el w7sh dayman w h7twyky w 3omry ma hasebk ela la tob’a kwsa f kol haga 100% ashan ya nono ana msh ba’dar ashofk z3lana aw bt3yty", "enty 7ob omry ya nono w el wa7eda el nfsy tob’a gmby w mraty f yom mn el ayam, w 3omry mahma et5an’na aw z3lna mn b3d ha’dar ashofk msh monasba lya 3shan m7dsh monasb lya 8erk wana mn 8erk wala haga ❤️"];
+const $=id=>document.getElementById(id),music=$('music'),wind=$('wind');
+for(let i=0;i<26;i++){const l=document.createElement('i'),d=.7+Math.random()*1.3;l.style.cssText=`top:${Math.random()*100}%;width:${50+Math.random()*170}px;opacity:${.15+Math.random()*.45};animation-duration:${d}s;animation-delay:${-Math.random()*d}s`;wind.append(l)}
+const slides=caps.map((c,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=`<div class="pan"><div class="frame"><video src="c${i+1}.mp4" poster="p${i+1}.jpg" muted playsinline preload="auto"></video></div><p class="cap">${c.split(' ').map((w,n)=>`<span style="animation-delay:${350+Math.min(n*45,1400)}ms">${w}</span>`).join(' ')}</p></div>`;$('story').append(s);$('bars').insertAdjacentHTML('beforeend','<i><b></b></i>');return s});
+const vids=slides.map(s=>s.querySelector('video'));
+const fill=i=>$('bars').children[i].firstChild;
+vids.forEach((v,i)=>{v.muted=true;v.loop=true});
+/* each slide: the video flies in already playing, then the view scrolls down to its text */
+const showTime=i=>Math.max(4,vids[i].duration||4)*1000-1100;
+let phase='video',clock=0,last=0,held=false,shift=0;
+const readTime=i=>Math.min(26000,Math.max(6000,2000+caps[i].split(' ').length*330));
+function layout(i){
+ const s=slides[i],f=s.querySelector('.frame'),cap=s.querySelector('.cap'),H=$('story').clientHeight,h=f.offsetHeight,top=(H-h)/2+6;
+ f.style.top=top+'px';cap.style.top=top+h+18+'px';
+ let size=24,seen=h/2;const room=()=>H-seen-18-42;
+ cap.style.fontSize=size+'px';
+ while(cap.offsetHeight>room()&&size>17)cap.style.fontSize=--size+'px';
+ if(cap.offsetHeight>room())seen=Math.max(h*.25,H-cap.offsetHeight-60);
+ shift=top+h-seen}
+function toText(){
+ if(phase!=='video'||cur<0||busy)return;phase='text';clock=0;
+ const s=slides[cur],v=vids[cur];layout(cur);
+ s.querySelector('.pan').style.transform=`translateY(${-shift}px)`;s.querySelector('.cap').classList.add('in');
+ if(!held)v.play().catch(()=>{})}
+function tick(t){
+ const dt=Math.min(t-last,100);last=t;
+ if(cur>=0&&!busy&&!held){
+  clock+=dt;const see=showTime(cur),total=see+readTime(cur);
+  if(phase==='video'){
+   fill(cur).style.width=Math.min(100,100*clock/total)+'%';
+   if(clock>=see)toText()}
+  else{fill(cur).style.width=Math.min(100,100*(see+clock)/total)+'%';if(clock>=readTime(cur))go(cur+1)}}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+addEventListener('resize',()=>{if(cur<0)return;layout(cur);if(phase==='text')slides[cur].querySelector('.pan').style.transform=`translateY(${-shift}px)`});
+let cur=-1,busy=false,started=false,timers=[],anims=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const anim=(el,k,o)=>{const a=el.animate(k,Object.assign({fill:'forwards'},o));anims.push(a);return a};
+function show(...ids){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',ids.includes(s.id)))}
+/* camera flight: "from" is where the next thing comes in from */
+const off={right:'translate(105%,0)',left:'translate(-105%,0)',top:'translate(0,-105%)',bottom:'translate(0,105%)'},opp={right:'left',left:'right',top:'bottom',bottom:'top'};
+const route=['left','right','top','right','bottom','right','top'];
+const ease={duration:1100,easing:'cubic-bezier(.7,0,.2,1)'};
+function fly(inEl,outEl,from){
+ anim(inEl,[{transform:off[from]+' scale(.75)'},{transform:'none'}],ease);
+ if(outEl)anim(outEl,[{transform:'none'},{transform:off[opp[from]]+' scale(.75)'}],ease)}
+function go(i){
+ const prev=cur;busy=true;held=false;if(prev>=0){vids[prev].pause();fill(prev).style.width='100%'}
+ if(i>=slides.length){cur=-1;$('end').scrollTop=0;show('story','end');wind.className='';fly($('end'),$('story'),'right');later(()=>{show('end');wind.className='calm';busy=false},1100);return}
+ cur=i;phase='video';clock=0;const s=slides[i],v=vids[i];s.querySelector('.cap').classList.remove('in');
+ const pan=s.querySelector('.pan');pan.style.transition='none';pan.style.transform='';s.style.visibility='visible';layout(i);pan.offsetHeight;pan.style.transition='';
+ v.currentTime=0;v.play().catch(()=>{});wind.className='';
+ fly(s,prev<0?$('sky'):slides[prev],route[i%route.length]);
+ later(()=>{if(prev>=0)slides[prev].style.visibility='hidden';else show('story');busy=false;wind.className='calm'},1100)}
+function reset(){timers.forEach(clearTimeout);timers=[];anims.forEach(a=>a.cancel());anims=[];cur=-1;busy=false;
+ held=false;phase='video';slides.forEach((s,i)=>{s.style.visibility='hidden';s.querySelector('.pan').style.transform='';vids[i].pause();fill(i).style.width=0});
+ $('a').className=$('b').className='bird';$('b').style.transform='translate(-200vw,0)';document.querySelectorAll('.boom').forEach(e=>e.remove())}
+function birds(){
+ reset();show('sky');wind.className='';
+ const a=$('a'),b=$('b'),st=$('stage'),W=st.clientWidth,H=st.clientHeight,w=a.offsetWidth,mid=(W-w)/2,out=-w*1.9,hit=mid-w*.96;
+ const at=(x,y=0,r=0)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg)`}),T=4200;
+ /* 2026 flies on its own in the middle */
+ anim(a,[at(mid),at(mid+12,-18,-3),at(mid-10,10,3),at(mid+8,-12,-2),at(mid-6,8,2),at(mid,0,0)],{duration:T,easing:'linear'});
+ /* 2027 is off screen, then comes in from the left and speeds up into it */
+ b.style.transform=at(out).transform;
+ anim(b,[at(out),at(out*.6+hit*.4,-22,-5),at(hit,0,4)],{duration:2000,delay:T-2000,easing:'cubic-bezier(.45,.1,.85,.6)'});
+ later(()=>{
+  a.classList.add('stop');
+  /* the fall starts on the very frame of the hit */
+  anim(a,[at(mid),{...at(mid+w*.3,H*.07,35),offset:.12},{...at(mid+w*.55,H*.3,140),offset:.45},at(mid+w*.8,H*.75,380)],{duration:1100,easing:'linear'});
+  anim(b,[at(hit,0,4),at(mid+22,-20,-8),at(mid-8,8,3),at(mid)],{duration:1500,easing:'ease-out'});
+  const k=document.createElement('div');k.className='boom';k.textContent='✦ ♥ ✦';k.style.left=(mid-50)+'px';st.append(k);
+  anim(k,[{transform:'scale(.4)',opacity:1},{transform:'scale(2.8)',opacity:0}],{duration:600});
+  anim(st,[{transform:'translateX(0)'},{transform:'translateX(14px)'},{transform:'translateX(-10px)'},{transform:'translateX(0)'}],{duration:280});
+ },T);
+ later(()=>go(0),T+2800)}
+function sound(){if(!started||!music.paused)return;music.play().catch(()=>{})}
+['pointerup','touchend','click'].forEach(t=>addEventListener(t,sound,true));
+document.addEventListener('visibilitychange',()=>document.hidden||sound());
+setInterval(sound,1500);
+$('open').onclick=()=>{try{navigator.audioSession.type='playback'}catch(e){}started=true;sound();vids.forEach(v=>{const p=v.play();p&&p.then(()=>{if(cur<0||vids[cur]!==v)v.pause()}).catch(()=>{})});birds()};
+$('again').onclick=birds;
+const st=$('story');let down=0;
+const resume=()=>{held=false;if(cur>=0)vids[cur].play().catch(()=>{})};
+st.onpointerdown=()=>{if(cur<0||busy)return;down=Date.now();held=true;vids[cur].pause()};
+st.onpointerup=()=>{if(!down||busy)return;const d=Date.now()-down;down=0;resume();if(d<300)phase==='video'?toText():go(cur+1)};
+st.onpointercancel=()=>{if(down&&!busy)resume();down=0;held=false};
+st.oncontextmenu=e=>e.preventDefault();
+</script>
+
+</body></html>
